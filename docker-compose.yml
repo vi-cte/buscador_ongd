@@ -1,0 +1,32 @@
+services:
+  api-carga:
+    build:
+      context: ./backend/api-carga
+    container_name: buscador-ongd-api-carga
+    ports:
+      - "3001:3001"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3001"
+      HOST: "0.0.0.0"
+      WRAPPER_CATALUNYA_URL: "http://wrapper-catalunya:3003"
+      WRAPPER_VALENCIANA_URL: "http://wrapper-valenciana:3004"
+      WRAPPER_CANARIAS_URL: "http://wrapper-canarias:3005"
+      OUTPUT_DIR: "/app/output/entrega"
+    volumes:
+      - ./data/output/entrega:/app/output/entrega
+    networks:
+      - ongd-net
+
+  # Servicios pendientes de diseñar/implementar por sus responsables:
+  # api-busqueda:        (puerto 3002, context: ./backend/api-busqueda)
+  # wrapper-catalunya:   (puerto 3003, context: ./backend/wrapper-catalunya)
+  # wrapper-valenciana:  (puerto 3004, context: ./backend/wrapper-valenciana)
+  # wrapper-canarias:    (puerto 3005, context: ./backend/wrapper-canarias)
+  # frontend:            (context: ./frontend)
+
+networks:
+  ongd-net:
+    driver: bridge

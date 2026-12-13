@@ -1,0 +1,14 @@
+{
+  "name": "buscador-ongd-api-carga",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de Carga independiente para Buscador ONGD. Coordina wrappers, transformaciones, validaciones, informes y persistencia en Supabase.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/api-carga.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
